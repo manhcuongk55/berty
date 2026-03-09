@@ -97,11 +97,11 @@ export const Home: ScreenFC<'Chat.Home'> = ({ navigation: { navigate } }) => {
 		() =>
 			searching
 				? pickBy(
-						conversationsDict,
-						val =>
-							val?.type === beapi.messenger.Conversation.Type.MultiMemberType &&
-							searchCheck(val?.displayName),
-				  )
+					conversationsDict,
+					val =>
+						val?.type === beapi.messenger.Conversation.Type.MultiMemberType &&
+						searchCheck(val?.displayName),
+				)
 				: {},
 		[conversationsDict, searchCheck, searching],
 	)
@@ -147,7 +147,7 @@ export const Home: ScreenFC<'Chat.Home'> = ({ navigation: { navigate } }) => {
 			return
 		}
 
-		;(async () => {
+		; (async () => {
 			await new Promise(resolve => {
 				setTimeout(() => resolve(true), 200)
 			})
@@ -261,19 +261,19 @@ export const Home: ScreenFC<'Chat.Home'> = ({ navigation: { navigate } }) => {
 					<>
 						{(searchText.startsWith('https://berty.tech/id') ||
 							searchText.startsWith('berty://')) && (
-							<View style={[{ flexDirection: 'row', justifyContent: 'center' }]}>
-								<View style={[border.shadow.large, border.radius.medium]}>
-									<ButtonSettingV2
-										text='Open Berty Link'
-										icon='external-link-outline'
-										testID={testIDs['open-berty-link']}
-										onPress={() =>
-											navigate('Chat.ManageDeepLink', { type: 'link', value: searchText })
-										}
-									/>
+								<View style={[{ flexDirection: 'row', justifyContent: 'center' }]}>
+									<View style={[border.shadow.large, border.radius.medium]}>
+										<ButtonSettingV2
+											text='Open Berty Link'
+											icon='external-link-outline'
+											testID={testIDs['open-berty-link']}
+											onPress={() =>
+												navigate('Chat.ManageDeepLink', { type: 'link', value: searchText })
+											}
+										/>
+									</View>
 								</View>
-							</View>
-						)}
+							)}
 						<SearchComponent
 							insets={null}
 							conversations={searchConversations}

@@ -145,13 +145,13 @@ export const Navigation: React.FC = React.memo(() => {
 				headerLeft:
 					Platform.OS === 'web'
 						? props => (
-								<TouchableOpacity
-									style={{ justifyContent: 'center' }}
-									onPress={() => dispatch(CommonActions.goBack())}
-								>
-									<Icon name='arrow-back' width={24} height={24} fill={props.tintColor} />
-								</TouchableOpacity>
-						  )
+							<TouchableOpacity
+								style={{ justifyContent: 'center' }}
+								onPress={() => dispatch(CommonActions.goBack())}
+							>
+								<Icon name='arrow-back' width={24} height={24} fill={props.tintColor} />
+							</TouchableOpacity>
+						)
 						: undefined,
 			}}
 		>
@@ -661,6 +661,52 @@ export const Navigation: React.FC = React.memo(() => {
 				options={{
 					headerShown: false,
 					presentation: 'formSheet',
+				}}
+			/>
+			<NavigationStack.Screen
+				name='Account.Deleting'
+				component={Components.Account.DeletingAccount}
+				options={{
+					headerShown: false,
+					presentation: 'formSheet',
+				}}
+			/>
+
+			{/* Basao Real Estate Intelligence */}
+			<NavigationStack.Screen
+				name='Basao.Valuation'
+				component={Components.Basao.ValuationScreen}
+				options={{
+					headerStyle: { backgroundColor: colors['main-background'] },
+					title: t('basao.valuation' as any),
+					headerBackTitleVisible: false,
+				}}
+			/>
+			<NavigationStack.Screen
+				name='Basao.PropertyLookup'
+				component={Components.Basao.PropertyLookup}
+				options={{
+					headerStyle: { backgroundColor: colors['main-background'] },
+					title: t('basao.property-lookup' as any),
+					headerBackTitleVisible: false,
+				}}
+			/>
+			<NavigationStack.Screen
+				name='Basao.MarketIntelligence'
+				component={Components.Basao.MarketIntelligence}
+				options={{
+					headerStyle: { backgroundColor: colors['main-background'] },
+					title: t('basao.market-intelligence' as any),
+					headerBackTitleVisible: false,
+				}}
+			/>
+			<NavigationStack.Screen
+				name='Basao.AgentDashboard'
+				component={Components.Basao.AgentDashboard}
+				options={{
+					headerStyle: { backgroundColor: colors['main-background'] },
+					title: t('basao.agent-dashboard' as any),
+					headerBackTitleVisible: false,
 				}}
 			/>
 			<NavigationStack.Screen

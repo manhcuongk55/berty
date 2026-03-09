@@ -97,6 +97,12 @@ export type ScreensParams = {
 	'Account.Closing': { callback: () => void }
 	'Account.Importing': { filePath: string }
 	'Account.Deleting': { selectedAccount: string }
+
+	// Basao Real Estate Intelligence
+	'Basao.Valuation': undefined
+	'Basao.PropertyLookup': undefined
+	'Basao.MarketIntelligence': undefined
+	'Basao.AgentDashboard': undefined
 }
 
 type ScreenProps<T extends keyof ScreensParams> = StackScreenProps<ScreensParams, T>
